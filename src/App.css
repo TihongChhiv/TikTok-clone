@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Prevent double scrolling */
+body {
+  overflow: hidden;
+  background: black;
+}
+
+/* ROOT APP */
+
+.app {
+  height: 100vh;
+  width: 100vw;
+
+  background: black;
+
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+
+  overscroll-behavior: contain;
+
+  position: relative;
+}
+
+/* DARK BACKDROP LAYER (TikTok Web style) */
+
+.app::before {
+  content: "";
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  background: #0f0f0f;
+
+  z-index: -1;
+}
+
+/* Hide scrollbar */
+
+.app::-webkit-scrollbar {
+  display: none;
+}
+
+/* TOP BAR */
+
+.top-bar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 28px;
+
+  color: white;
+  font-weight: bold;
+
+  z-index: 100;
+}
+
+.top-bar span {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.top-bar .active {
+  opacity: 1;
+  border-bottom: 2px solid white;
+}
+
+/* CENTER PLUS BUTTON */
+
+.upload-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.upload-btn {
+  width: 48px;
+  height: 32px;
+
+  background: linear-gradient(90deg, #25f4ee, #fe2c55);
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* FEED WRAPPER */
+
+.feed {
+  width: 100%;
+}
+
+/* EACH VIDEO PAGE */
+
+.video-container {
+  height: 100vh;
+  width: 100vw;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CENTER VIDEO CARD */
+
+.video-card {
+  position: relative;
+
+  width: 420px;
+  height: 720px;
+
+  background: black;
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+/* VIDEO */
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* VIDEO INFO */
+
+.video-info {
+  position: absolute;
+  bottom: 90px;
+  left: 12px;
+
+  color: white;
+  width: 75%;
+}
+
+/* USERNAME */
+
+.video-user {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* CAPTION */
+
+.video-caption {
+  font-size: 14px;
+  line-height: 1.3;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* RIGHT ACTION BAR */
+
+.video-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 140px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ACTION ITEM */
+
+.action-item {
+  color: white;
+  font-size: 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+.action-item span {
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+/* MOBILE FULLSCREEN */
+
+@media (max-width: 480px) {
+
+  .video-card {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .video-info {
+    width: 85%;
+  }
+}
+
+/* REMOVE VIDEO CONTROLS */
+
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+video::-webkit-media-controls-panel {
+  display: none !important;
+}
+
+video::-webkit-media-controls-play-button {
+  display: none !important;
+}
+
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+}
+
+/* Chrome / Opera */
+
+video {
+  pointer-events: none;
+}
